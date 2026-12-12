@@ -49,12 +49,3 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
 }
 
-tasks.register<Copy>("copyDebugApk") {
-    from(layout.buildDirectory.file("outputs/apk/debug/app-debug.apk"))
-    into(rootProject.projectDir)
-    rename { "SunoMasterPrompterV2-debug.apk" }
-}
-
-tasks.matching { it.name == "assembleDebug" }.configureEach {
-    finalizedBy("copyDebugApk")
-}
