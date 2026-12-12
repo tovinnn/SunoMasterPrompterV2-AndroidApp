@@ -49,3 +49,14 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
 }
 
+val debugApk = layout.buildDirectory.file("outputs/apk/debug/app-debug.apk")
+val repoRoot = rootProject.projectDir
+tasks.matching { it.name == "assembleDebug" }.configureEach {
+    doLast {
+        project.copy {
+            from(debugApk)
+            into(repoRoot)
+            rename { "SunoMasterPrompterV2-debug.apk" }
+        }
+    }
+}
