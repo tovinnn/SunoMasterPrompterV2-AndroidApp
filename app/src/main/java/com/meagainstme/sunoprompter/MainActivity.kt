@@ -103,7 +103,7 @@ object SunoEngine {
         if (raw.isBlank()) {
             return "[Intro]\n(Atmospheric piano & 808 swell)\n\n[Verse 1]\n[Melodic Cadence, Raw Vocal]\nEnter bars above to auto-format meta-tags..."
         }
-        val blocks = raw.trim().split(Regex("\n\s*\n"))
+        val blocks = raw.trim().split(Regex("\n\\s*\n"))
         val tags = listOf(
             "[Verse 1]\n[Melodic Cadence, Upfront Vocal]",
             "[Chorus]\n[Anthemic, Layered Harmonies, Full 808s]",
